@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover travel destinations, explore weather conditions, and organize your trips with TripWise.">
+  <meta name="theme-color" content="#102A43">
+  <title>TripWise | Discover Your Next Destination</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#home" aria-label="TripWise home">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>TripWise</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#explore" class="nav-link active">Explore</a>
+        <a href="#favorites" class="nav-link">Favourites</a>
+        <a href="#trips" class="nav-link">My Trips</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">DISCOVER · EXPLORE · PLAN</p>
+
+        <h1>Discover your next <span>adventure.</span></h1>
+
+        <p class="hero-description">
+          Explore destinations, check the weather, and bring your travel
+          plans together in one place.
+        </p>
+
+        <form class="search-form" id="destination-search-form">
+          <label class="visually-hidden" for="destination-search">
+            Enter a city or destination
+          </label>
+
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="destination-search"
+            name="destination"
+            placeholder="Where would you like to go?"
+            autocomplete="off"
+            required
+          >
+
+          <button type="submit" class="primary-button">Search</button>
+        </form>
+
+        <p class="search-hint">
+          Start exploring by entering a city or destination.
+        </p>
+      </div>
+    </section>
+
+    <section class="explore-section container" id="explore">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+          <h2>Explore destinations</h2>
+          <p>Find a place and discover what it has to offer.</p>
+        </div>
+      </div>
+
+      <div
+        class="search-results"
+        id="search-results"
+        aria-live="polite"
+        aria-busy="false"
+      >
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">⌖</span>
+          <h3>Where will you go next?</h3>
+          <p>Your destination search results will appear here.</p>
+        </div>
+      </div>
+
+      <div
+        id="destination-details"
+        class="destination-details"
+        aria-live="polite"
+        hidden
+      ></div>
+    </section>
+
+    <section class="secondary-section" id="favorites">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLACES YOU LOVE</p>
+            <h2>Your favourite destinations</h2>
+            <p>Keep the places you love within easy reach.</p>
+          </div>
+        </div>
+
+        <div id="favorites-list" class="content-list">
+          <p class="section-empty">You haven't saved any destinations yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore-section container" id="trips">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAN AHEAD</p>
+          <h2>My travel plans</h2>
+          <p>Organize your destinations and upcoming trips.</p>
+        </div>
+      </div>
+
+      <div id="trips-list" class="content-list">
+        <p class="section-empty">Your travel plans will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>TripWise</span>
+      </a>
+
+      <p>Discover more. Travel smarter.</p>
+
+      <p class="copyright">
+        &copy; <span id="current-year"></span> TripWise.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
