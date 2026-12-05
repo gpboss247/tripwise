@@ -1,0 +1,27 @@
+{
+  "name": "tripwise",
+  "version": "1.0.0",
+  "description": "A responsive travel destination planner built with HTML CSS and vanilla JavaScript",
+  "scripts": {
+    "lint": "eslint js",
+    "check": "npm run lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gpboss247/tripwise.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/gpboss247/tripwise/issues"
+  },
+  "homepage": "https://github.com/gpboss247/tripwise#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  },
+  "private": "true"
+}

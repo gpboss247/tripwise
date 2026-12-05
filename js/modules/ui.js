@@ -249,6 +249,24 @@ export function renderDestinationDetails(destination) {
     ? `Timezone: ${destination.timezone}`
     : "Timezone information unavailable";
 
+  // Create the favourite destination button.
+  const favoriteButton = document.createElement("button");
+  favoriteButton.type = "button";
+  favoriteButton.className = "destination-favorite-button";
+  favoriteButton.textContent = "Save to Favourites";
+
+  favoriteButton.dataset.id =
+    `${destination.latitude}:${destination.longitude}`;
+
+  favoriteButton.dataset.name = destination.name;
+  favoriteButton.dataset.country = destination.country || "";
+  favoriteButton.dataset.region = destination.region || "";
+  favoriteButton.dataset.latitude = String(destination.latitude);
+  favoriteButton.dataset.longitude = String(destination.longitude);
+  favoriteButton.dataset.timezone = destination.timezone || "";
+
+  favoriteButton.setAttribute("aria-pressed", "false");
+
   const articleSection = createArticleSection(
     destination.article,
     destination.name
@@ -278,6 +296,33 @@ export function renderDestinationDetails(destination) {
   );
 
   currentSection.append(currentHeading, weatherSummary, metrics);
+
+  // Credit the external weather data provider.
+  const weatherAttribution = document.createElement("p");
+  weatherAttribution.className = "api-attribution";
+
+  const providerLink = document.createElement("a");
+  providerLink.href = "https://open-meteo.com/";
+  providerLink.textContent = "Open-Meteo";
+  providerLink.target = "_blank";
+  providerLink.rel = "noopener noreferrer";
+
+  const licenseLink = document.createElement("a");
+  licenseLink.href = "https://creativecommons.org/licenses/by/4.0/";
+  licenseLink.textContent = "CC BY 4.0";
+  licenseLink.target = "_blank";
+  licenseLink.rel = "noopener noreferrer";
+
+  weatherAttribution.append(
+    "Weather data by ",
+    providerLink,
+    ", licensed under ",
+    licenseLink,
+    ". Weather presentation adapted by TripWise."
+  );
+
+  currentSection.append(weatherAttribution);
+
 
   const forecastSection = document.createElement("section");
   forecastSection.className = "forecast-section";
@@ -345,9 +390,165 @@ export function renderDestinationDetails(destination) {
     title,
     location,
     timezone,
+    favoriteButton,
     articleSection,
     currentSection,
     forecastSection,
     suggestions
   );
+}
+
+/**
+ * Displays saved favourite destinations.
+ * @param {Array} favorites - Saved favourite destinations.
+ */
+export function renderFavorites(favorites) {
+  const container = document.querySelector("#favorites-list");
+
+  if (!container) return;
+
+  if (!Array.isArray(favorites) || favorites.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "section-empty";
+    emptyMessage.textContent =
+      "You haven't saved any destinations yet.";
+
+    container.replaceChildren(emptyMessage);
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "destination-grid";
+
+  favorites.forEach((favorite) => {
+    const card = document.createElement("article");
+    card.className = "favorite-card";
+
+    const content = document.createElement("div");
+    content.className = "destination-card-content";
+
+    const heading = document.createElement("h3");
+    heading.textContent = favorite.name || "Unnamed destination";
+
+    const details = document.createElement("p");
+    details.textContent = [
+      favorite.region,
+      favorite.country
+    ].filter(Boolean).join(", ");
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "favorite-remove-button";
+    removeButton.textContent = "Remove Favourite";
+    removeButton.dataset.id = favorite.id;
+
+    removeButton.setAttribute(
+      "aria-label",
+      `Remove ${favorite.name} from favourites`
+    );
+
+    content.append(heading, details, removeButton);
+    card.append(content);
+    grid.append(card);
+  });
+
+  container.replaceChildren(grid);
+}
+
+/**
+ * Formats a date for display in the trip dashboard.
+ * @param {string} value - Date in YYYY-MM-DD format.
+ * @returns {string} Formatted date.
+ */
+function formatTripDate(value) {
+  const date = new Date(`${value}T00:00:00`);
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  }).format(date);
+}
+
+/**
+ * Displays saved trip plans.
+ * @param {Array} trips - Saved trip records.
+ */
+export function renderTrips(trips) {
+  const container = document.querySelector("#trips-list");
+
+  if (!container) return;
+
+  if (!Array.isArray(trips) || trips.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "section-empty";
+    emptyMessage.textContent =
+      "You haven't created any travel plans yet.";
+
+    container.replaceChildren(emptyMessage);
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "destination-grid";
+
+  trips.forEach((trip) => {
+    const card = document.createElement("article");
+    card.className = "trip-card";
+
+    const content = document.createElement("div");
+    content.className = "trip-card-content";
+
+    const heading = document.createElement("h3");
+    heading.textContent = trip.destination;
+
+    const dates = document.createElement("p");
+    dates.textContent =
+      `${formatTripDate(trip.startDate)} – ${formatTripDate(trip.endDate)}`;
+
+    const budget = document.createElement("p");
+    budget.textContent = `Budget: ${trip.budgetCategory}`;
+
+    content.append(heading, dates, budget);
+
+    if (trip.notes) {
+      const notes = document.createElement("p");
+      notes.textContent = `Notes: ${trip.notes}`;
+      content.append(notes);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "trip-card-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "trip-edit-button";
+    editButton.textContent = "Edit";
+    editButton.dataset.id = trip.id;
+    editButton.setAttribute(
+      "aria-label",
+      `Edit trip to ${trip.destination}`
+    );
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "trip-delete-button";
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.id = trip.id;
+    deleteButton.setAttribute(
+      "aria-label",
+      `Delete trip to ${trip.destination}`
+    );
+
+    actions.append(editButton, deleteButton);
+    content.append(actions);
+    card.append(content);
+    grid.append(card);
+  });
+
+  container.replaceChildren(grid);
 }

@@ -104,7 +104,9 @@
         </div>
 
         <div id="favorites-list" class="content-list">
-          <p class="section-empty">You haven't saved any destinations yet.</p>
+          <p class="section-empty">
+            You haven't saved any destinations yet.
+          </p>
         </div>
       </div>
     </section>
@@ -118,8 +120,96 @@
         </div>
       </div>
 
-      <div id="trips-list" class="content-list">
-        <p class="section-empty">Your travel plans will appear here.</p>
+      <div class="trip-planner-layout">
+        <form id="trip-form" class="trip-form">
+          <h3 id="trip-form-heading">Create a Trip</h3>
+
+          <div class="form-group">
+            <label for="trip-destination">Destination</label>
+            <input
+              type="text"
+              id="trip-destination"
+              name="destination"
+              placeholder="Enter your destination"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="trip-start-date">Start Date</label>
+            <input
+              type="date"
+              id="trip-start-date"
+              name="startDate"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="trip-end-date">End Date</label>
+            <input
+              type="date"
+              id="trip-end-date"
+              name="endDate"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="trip-budget">Budget Category</label>
+            <select id="trip-budget" name="budgetCategory" required>
+              <option value="">Select a budget category</option>
+              <option value="Budget-friendly">Budget-friendly</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Luxury">Luxury</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="trip-notes">Personal Notes</label>
+            <textarea
+              id="trip-notes"
+              name="notes"
+              rows="4"
+              placeholder="Add notes about your trip..."
+            ></textarea>
+          </div>
+
+          <p
+            id="trip-form-message"
+            class="form-message"
+            aria-live="polite"
+          ></p>
+
+          <div class="trip-form-actions">
+            <button
+              type="submit"
+              id="trip-submit-button"
+              class="primary-button"
+            >
+              Save Trip
+            </button>
+
+            <button
+              type="button"
+              id="cancel-trip-edit"
+              class="secondary-button"
+              hidden
+            >
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div class="saved-trips">
+          <h3>Saved Trips</h3>
+
+          <div id="trips-list" class="content-list">
+            <p class="section-empty">
+              You haven't created any travel plans yet.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
